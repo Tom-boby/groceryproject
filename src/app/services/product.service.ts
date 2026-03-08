@@ -8,47 +8,47 @@ import { Category } from '../models/category.model';
   providedIn: 'root'
 })
 export class ProductService {
-  private apiUrl = '/api';
+  private apiUrl = 'http://localhost:3000/products';
   private productsSubject = new BehaviorSubject<Product[]>([]);
   public products$ = this.productsSubject.asObservable();
 
   constructor(private http: HttpClient) {}
 
   getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/products`).pipe(
+    return this.http.get<Product[]>(`${this.apiUrl}`).pipe(
       tap((products: Product[]) => this.productsSubject.next(products))
     );
   }
 
   getProduct(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/products/${id}`);
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }
 
   getCategories(): Observable<Category[]> {
-    return this.http.get<Category[]>(`${this.apiUrl}/categories`);
+    return this.http.get<Category[]>(`http://localhost:3000/categories`);
   }
 
   getProductsByCategory(category: string): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/products?category=${category}`);
+    return this.http.get<Product[]>(`${this.apiUrl}?category=${category}`);
   }
 
   getFeaturedProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/products?featured=true`);
+    return this.http.get<Product[]>(`${this.apiUrl}?featured=true`);
   }
 
   addProduct(product: Omit<Product, 'id'>): Observable<Product> {
-    return this.http.post<Product>(`${this.apiUrl}/products`, product);
+    return this.http.post<Product>(`${this.apiUrl}`, product);
   }
 
   updateProduct(product: Product): Observable<Product> {
-    return this.http.put<Product>(`${this.apiUrl}/products/${product.id}`, product);
+    return this.http.put<Product>(`${this.apiUrl}/${product.id}`, product);
   }
 
   deleteProduct(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/products/${id}`);
+    return this.http.delete(`${this.apiUrl}/${id}`);
   }
 
   updateStock(id: number, stock: number): Observable<Product> {
-    return this.http.patch<Product>(`${this.apiUrl}/products/${id}`, { stock });
+    return this.http.patch<Product>(`${this.apiUrl}/${id}`, { stock });
   }
 }

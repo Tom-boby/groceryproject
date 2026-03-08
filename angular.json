@@ -93,8 +93,7 @@
               "buildTarget": "grocery-shop:build:production"
             },
             "development": {
-              "buildTarget": "grocery-shop:build:development",
-              "proxyConfig": "proxy.conf.json"
+              "buildTarget": "grocery-shop:build:development"
             }
           },
           "defaultConfiguration": "development"
